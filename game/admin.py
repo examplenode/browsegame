@@ -43,6 +43,11 @@ class CustomUserAdmin(UserAdmin):
     inlines = [UserProfileInline, UserAchievementInline]
     actions = ["block_users", "unblock_users"]
 
+    def get_inlines(self, request, obj):
+        # На странице создания inline не показываем: профиль создаёт сигнал,
+        # иначе форма попытается создать второй профиль (ошибка уникальности).
+        return self.inlines if obj else []
+
     @admin.action(description="Заблокировать выбранных пользователей")
     def block_users(self, request, queryset):
         queryset.update(is_active=False)

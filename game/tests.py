@@ -92,6 +92,16 @@ class GameApiTests(APITestCase):
         )
         self.assertEqual(resp["Content-Type"], "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
+    def test_admin_add_user(self):
+        # создание пользователя через админку не должно ломаться из-за автосоздания профиля
+        admin = User.objects.create_superuser("admin", "a@a.ru", "Adm1nPass!42")
+        self.client.force_login(admin)
+        self.client.post(
+            "/admin/auth/user/add/",
+            {"username": "newbie", "password1": "Str0ngPass!42", "password2": "Str0ngPass!42", "usable_password": "true"},
+        )
+        self.assertTrue(User.objects.get(username="newbie").profile)
+
     def test_manual_only_achievement_not_auto(self):
         Achievement.objects.create(code="moderator_pick", name="Выбор модератора")
         self.register_and_login()
