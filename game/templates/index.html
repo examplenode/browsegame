@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Сервер браузерной игры</h1>
+  <p>Здесь хранятся сохранения, рейтинг и достижения игроков. Игра общается с сервером через API, а администратор управляет данными в админ-панели.</p>
+</div>
+<div class="card">
+  <div class="links">
+    <a href="/api/leaderboard/">Таблица лидеров</a>
+    <a href="/api/leaderboard/?difficulty=hard">Лидеры: сложный уровень</a>
+    <a href="/admin/">Админ-панель</a>
+  </div>
+</div>
+<div class="card">
+  <p>Для игры (после входа нужен токен): сохранение — <code>POST /api/game/save/</code>, загрузка — <code>GET /api/game/load/</code>.</p>
+</div>
+{% endblock %}

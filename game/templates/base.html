@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Игра — сервер{% endblock %}</title>
+  <style>
+    /* Общие стили всех страниц сайта (адаптивная вёрстка: ПК, планшет, смартфон) */
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f2f4f8; color: #1d2433; line-height: 1.5; }
+    header { background: #417690; color: #fff; padding: 16px; }
+    header a { color: #fff; text-decoration: none; font-weight: bold; font-size: 20px; }
+    main { max-width: 860px; margin: 24px auto; padding: 0 16px; }
+    .card { background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+    .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .links a { display: block; padding: 14px; border-radius: 8px; background: #79aec8; color: #fff; text-decoration: none; text-align: center; font-weight: bold; }
+    .links a:hover { background: #417690; }
+    code { background: #eef1f5; padding: 2px 6px; border-radius: 4px; word-break: break-all; }
+    h1 { font-size: clamp(22px, 5vw, 32px); margin-top: 0; }
+  </style>
+</head>
+<body>
+  <header><a href="/">🎮 Браузерная игра — сервер</a></header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

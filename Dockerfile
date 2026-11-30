@@ -10,6 +10,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
+# Собираем CSS/JS админки в staticfiles/ — их раздаёт whitenoise при DEBUG=0
+RUN python manage.py collectstatic --noinput -v 0
+
 EXPOSE 8000
 
 # Миграции + создание администратора (если ещё нет) + запуск сервера
