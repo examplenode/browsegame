@@ -60,6 +60,7 @@ class CustomUserAdmin(UserAdmin):
 @admin.register(UserProfile)
 class UserProfileAdmin(admin.ModelAdmin):
     list_display = ["user", "avatar_preview", "bio", "date_of_birth"]
+    list_select_related = ["user"]  # один JOIN вместо запроса на каждую строку (проблема N+1)
     search_fields = ["user__username", "bio"]
     actions = ["clear_content"]
 
@@ -92,6 +93,7 @@ EXPORT_FIELDS = {
 @admin.register(GameSession)
 class GameSessionAdmin(admin.ModelAdmin):
     list_display = ["user", "score", "level", "difficulty", "time_played", "is_completed", "created_at"]
+    list_select_related = ["user"]
     list_filter = ["difficulty", "is_completed", "created_at"]
     search_fields = ["user__username"]
     actions = ["export_xlsx"]
@@ -136,6 +138,7 @@ class GameSessionAdmin(admin.ModelAdmin):
 @admin.register(Leaderboard)
 class LeaderboardAdmin(admin.ModelAdmin):
     list_display = ["rank", "user", "score", "difficulty", "date_achieved"]
+    list_select_related = ["user"]
     list_filter = ["difficulty"]
 
 
@@ -148,6 +151,7 @@ class AchievementAdmin(admin.ModelAdmin):
 @admin.register(UserAchievement)
 class UserAchievementAdmin(admin.ModelAdmin):
     list_display = ["user", "achievement", "created_at"]
+    list_select_related = ["user", "achievement"]
     list_filter = ["achievement"]
     autocomplete_fields = ["user"]
 
